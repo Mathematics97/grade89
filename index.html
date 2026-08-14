@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8: Algebra Revision Quiz</title>
+<style>
+  :root {
+    --ink: #1f2a33;
+    --paper: #fdfdfb;
+    --card: #ffffff;
+    --line: #d9dfe3;
+    --teal: #0a6e6e;
+    --teal-dark: #054f4f;
+    --amber: #c9822a;
+    --green: #1e7d4a;
+    --red: #b3372c;
+    --muted: #5c6b73;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Times New Roman", Times, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+  header.top {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  header.top h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    color: var(--teal-dark);
+  }
+  header.top p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 26px 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  /* Gate */
+  .gate label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+  }
+  .gate input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .gate input:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+  .gate button {
+    margin-top: 20px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-family: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .gate button:hover { background: var(--teal-dark); }
+  .gate-note { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: #e6ebed;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: #eef6f6;
+    color: var(--teal-dark);
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+
+  .q-text {
+    font-size: 1.12rem;
+    margin: 4px 0 18px;
+  }
+  .q-text .underline { text-decoration: underline; }
+
+  .answer-row { display: flex; gap: 10px; }
+  .answer-row input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 1.05rem;
+    font-family: inherit;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .answer-row input:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+  .answer-row button {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-family: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .answer-row button:hover { background: var(--teal-dark); }
+  .answer-row button:disabled { background: #a9b6ba; cursor: not-allowed; }
+
+  .format-note { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+
+  .below-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .hint-btn {
+    background: none;
+    border: none;
+    color: var(--teal-dark);
+    text-decoration: underline;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .hint-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #eef6f6;
+    border-left: 4px solid var(--teal);
+    border-radius: 4px;
+    font-size: 0.95rem;
+  }
+  .hint-box.show { display: block; }
+
+  .feedback { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 6px; font-size: 1rem; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: #e8f5ed; border-left: 4px solid var(--green); color: #145a34; }
+  .feedback.incorrect { background: #fbeceb; border-left: 4px solid var(--red); color: #7c2620; }
+  .feedback .explain { margin-top: 6px; color: var(--ink); font-size: 0.95rem; }
+
+  .next-btn {
+    display: none;
+    margin-top: 16px;
+    background: var(--amber);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-family: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .next-btn.show { display: block; }
+  .next-btn:hover { background: #a56a1f; }
+
+  .score-screen { display: none; text-align: center; }
+  .score-screen.show { display: block; }
+  .score-screen h2 { color: var(--teal-dark); margin-bottom: 4px; }
+  .score-num { font-size: 2.6rem; font-weight: bold; color: var(--teal); margin: 12px 0; }
+  .score-msg { font-size: 1.05rem; margin-bottom: 6px; }
+  .section-breakdown {
+    text-align: left;
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: #f6f8f8;
+    border-radius: 8px;
+  }
+  .section-breakdown div { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.95rem; }
+  .status-line { color: var(--muted); font-size: 0.9rem; margin-top: 14px; }
+  .review-list { text-align: left; margin-top: 22px; }
+  .review-item { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+  .review-item:last-child { border-bottom: none; }
+  .tag-ok { color: var(--green); font-weight: bold; }
+  .tag-no { color: var(--red); font-weight: bold; }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Grade 8: Algebra Revision Quiz</h1>
+    <p>Creating expressions, changing the subject, substitution and algebraic fractions.</p>
+  </header>
+
+  <!-- GATE -->
+  <div class="card gate" id="gate">
+    <p>Before you start, tell us who you are so your teacher can see your score.</p>
+    <label for="studentName">Your full name</label>
+    <input id="studentName" type="text" autocomplete="name" placeholder="e.g. Aarav Sharma">
+    <label for="studentClass">Your class or section</label>
+    <input id="studentClass" type="text" autocomplete="off" placeholder="e.g. Grade 8B">
+    <button id="startBtn" onclick="startQuiz()">Start Quiz</button>
+    <p class="gate-note">Your score is sent to your teacher automatically once you finish.</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card hidden" id="quizCard">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progressText">Question 1 of 16</span>
+        <span id="scoreText">Score: 0</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="section-tag" id="sectionTag"></div>
+    <div class="q-text" id="qText"></div>
+
+    <div class="answer-row">
+      <input id="answerInput" type="text" placeholder="Type your answer" autocomplete="off">
+      <button id="checkBtn" onclick="checkAnswer()">Check</button>
+    </div>
+    <div class="format-note" id="formatNote"></div>
+
+    <div class="below-row">
+      <button class="hint-btn" id="hintBtn" onclick="toggleHint()">Need a hint?</button>
+    </div>
+    <div class="hint-box" id="hintBox"></div>
+
+    <div class="feedback" id="feedback">
+      <div id="feedbackTitle"></div>
+      <div class="explain" id="feedbackExplain"></div>
+    </div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+  </div>
+
+  <!-- SCORE -->
+  <div class="card score-screen" id="scoreScreen">
+    <h2>Quiz Complete</h2>
+    <div class="score-num" id="finalScore">0 / 16</div>
+    <div class="score-msg" id="scoreMsg"></div>
+    <div class="section-breakdown" id="sectionBreakdown"></div>
+    <div class="status-line" id="statusLine">Sending your result to your teacher...</div>
+    <div class="review-list" id="reviewList"></div>
+  </div>
+
+</div>
+
+<script>
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxcUVS0hpWdOQi3ofW69o1l4RcEeUZDyECrZnrxi0Qe67rdf3FZd8JuVltZEB4uyKcc/exec";
+const QUIZ_ID = "grade8-algebra-revision";
+
+/*
+  Two question types:
+  - "numeric": student types a plain number. correctValue is the number.
+  - "expression": student types an algebraic expression. We check it by
+    evaluating both the student's expression and the correct expression
+    (via correctFn) at several test points, and comparing the results.
+    This accepts any equivalent form, e.g. "x+4" or "4+x", "2x" or "x*2".
+*/
+
+const QUESTIONS = [
+  // SECTION A: Creating Expressions
+  {
+    section: "Creating Expressions",
+    text: "Tom has <span class=\"underline\">x</span> sweets. Priya has 4 more sweets than Tom. Write an expression for the number of sweets Priya has.",
+    type: "expression",
+    vars: ["x"],
+    testPoints: [{x:2},{x:5},{x:10}],
+    correctFn: v => v.x + 4,
+    displayAnswer: "x + 4",
+    hint: "\"4 more than\" means you add 4 to Tom's amount.",
+    explain: "Priya has 4 more than Tom, so the expression is x + 4."
+  },
+  {
+    section: "Creating Expressions",
+    text: "A number <span class=\"underline\">n</span> is multiplied by 3, then 7 is subtracted from the result. Write this as an expression.",
+    type: "expression",
+    vars: ["n"],
+    testPoints: [{n:2},{n:5},{n:-1}],
+    correctFn: v => 3*v.n - 7,
+    displayAnswer: "3n - 7",
+    hint: "Do the multiplying first, then the subtracting, in that order.",
+    explain: "Multiplying n by 3 gives 3n, then subtracting 7 gives 3n - 7."
+  },
+  {
+    section: "Creating Expressions",
+    text: "The length of a rectangle is <span class=\"underline\">y</span> cm. The width is 5 cm less than the length. Write an expression for the width.",
+    type: "expression",
+    vars: ["y"],
+    testPoints: [{y:10},{y:6},{y:20}],
+    correctFn: v => v.y - 5,
+    displayAnswer: "y - 5",
+    hint: "\"Less than\" means subtract, and it comes off the length.",
+    explain: "The width is 5 less than the length y, so the expression is y - 5."
+  },
+  {
+    section: "Creating Expressions",
+    text: "A packet of pens costs <span class=\"underline\">p</span> rupees. Write an expression for the cost of 6 packets.",
+    type: "expression",
+    vars: ["p"],
+    testPoints: [{p:3},{p:10},{p:7}],
+    correctFn: v => 6*v.p,
+    displayAnswer: "6p",
+    hint: "6 packets means 6 lots of the cost of one packet.",
+    explain: "6 packets at p rupees each costs 6p."
+  },
+
+  // SECTION B: Changing the Subject of a Formula
+  {
+    section: "Changing the Subject",
+    text: "Make <span class=\"underline\">x</span> the subject of the formula: y = x + 7",
+    type: "expression",
+    vars: ["y"],
+    testPoints: [{y:10},{y:3},{y:-4}],
+    correctFn: v => v.y - 7,
+    displayAnswer: "x = y - 7",
+    hint: "Whatever you do to one side, you must do to the other. What undoes '+ 7'?",
+    explain: "Subtract 7 from both sides: y - 7 = x, so x = y - 7."
+  },
+  {
+    section: "Changing the Subject",
+    text: "Make <span class=\"underline\">x</span> the subject of the formula: y = 3x",
+    type: "expression",
+    vars: ["y"],
+    testPoints: [{y:9},{y:15},{y:-6}],
+    correctFn: v => v.y / 3,
+    displayAnswer: "x = y / 3",
+    hint: "x is being multiplied by 3. What undoes multiplying?",
+    explain: "Divide both sides by 3: y / 3 = x, so x = y / 3."
+  },
+  {
+    section: "Changing the Subject",
+    text: "Make <span class=\"underline\">b</span> the subject of the formula: A = (1/2) &times; b &times; h",
+    type: "expression",
+    vars: ["A","h"],
+    testPoints: [{A:12,h:4},{A:20,h:5},{A:9,h:3}],
+    correctFn: v => (2*v.A) / v.h,
+    displayAnswer: "b = 2A / h",
+    hint: "First undo the 'half', then undo the multiplication by h.",
+    explain: "Multiply both sides by 2 to get 2A = bh, then divide by h: b = 2A / h."
+  },
+  {
+    section: "Changing the Subject",
+    text: "Make <span class=\"underline\">x</span> the subject of the formula: y = 2x + 5",
+    type: "expression",
+    vars: ["y"],
+    testPoints: [{y:11},{y:5},{y:-3}],
+    correctFn: v => (v.y - 5) / 2,
+    displayAnswer: "x = (y - 5) / 2",
+    hint: "Undo the operations in reverse order: subtract first, then divide.",
+    explain: "Subtract 5 from both sides: y - 5 = 2x. Divide by 2: x = (y - 5) / 2."
+  },
+
+  // SECTION C: Substitution
+  {
+    section: "Substitution",
+    text: "If a = 3 and b = 5, find the value of 2a + b.",
+    type: "numeric",
+    correctValue: 11,
+    hint: "Replace a with 3 and b with 5, then work it out.",
+    explain: "2(3) + 5 = 6 + 5 = 11."
+  },
+  {
+    section: "Substitution",
+    text: "If x = 4, find the value of x&sup2; - 3x.",
+    type: "numeric",
+    correctValue: 4,
+    hint: "Work out x squared first, then subtract 3 times x.",
+    explain: "(4)&sup2; - 3(4) = 16 - 12 = 4."
+  },
+  {
+    section: "Substitution",
+    text: "If p = -2 and q = 5, find the value of pq + 3.",
+    type: "numeric",
+    correctValue: -7,
+    hint: "Multiply p and q first, remembering the negative sign, then add 3.",
+    explain: "(-2)(5) + 3 = -10 + 3 = -7."
+  },
+  {
+    section: "Substitution",
+    text: "If x = 6 and y = 2, find the value of (x + y) / (x - y).",
+    type: "numeric",
+    correctValue: 2,
+    hint: "Work out the top and bottom of the fraction separately first.",
+    explain: "(6 + 2) / (6 - 2) = 8 / 4 = 2."
+  },
+
+  // SECTION D: Algebraic Fractions
+  {
+    section: "Algebraic Fractions",
+    text: "Simplify: 6x / 3",
+    type: "expression",
+    vars: ["x"],
+    testPoints: [{x:2},{x:5},{x:-3}],
+    correctFn: v => 2*v.x,
+    displayAnswer: "2x",
+    hint: "Divide the number part of the fraction, 6 by 3, and keep the x.",
+    explain: "6x / 3 = 2x, since 6 divided by 3 is 2."
+  },
+  {
+    section: "Algebraic Fractions",
+    text: "Simplify: (4x + 8) / 4",
+    type: "expression",
+    vars: ["x"],
+    testPoints: [{x:3},{x:6},{x:-2}],
+    correctFn: v => v.x + 2,
+    displayAnswer: "x + 2",
+    hint: "Divide every term on top by the 4 on the bottom.",
+    explain: "(4x + 8) / 4 = 4x/4 + 8/4 = x + 2."
+  },
+  {
+    section: "Algebraic Fractions",
+    text: "Write as a single fraction: x/2 + x/3",
+    type: "expression",
+    vars: ["x"],
+    testPoints: [{x:6},{x:12},{x:-3}],
+    correctFn: v => (5*v.x) / 6,
+    displayAnswer: "5x / 6",
+    hint: "Find a common denominator for 2 and 3 before combining.",
+    explain: "x/2 + x/3 = 3x/6 + 2x/6 = 5x/6."
+  },
+  {
+    section: "Algebraic Fractions",
+    text: "Simplify: (x&sup2; - 9) / (x + 3)",
+    type: "expression",
+    vars: ["x"],
+    testPoints: [{x:5},{x:8},{x:1}],
+    correctFn: v => v.x - 3,
+    displayAnswer: "x - 3",
+    hint: "The top is a difference of two squares. Can you factorise it first?",
+    explain: "x&sup2; - 9 factorises to (x + 3)(x - 3). The (x + 3) cancels, leaving x - 3."
+  }
+];
+
+let state = {
+  studentName: "",
+  studentClass: "",
+  current: 0,
+  score: 0,
+  answered: false,
+  log: [],
+  sectionScores: {}
+};
+
+function startQuiz() {
+  const name = document.getElementById('studentName').value.trim();
+  const cls = document.getElementById('studentClass').value.trim();
+  if (!name || !cls) {
+    alert("Please fill in your name and class before starting.");
+    return;
+  }
+  state.studentName = name;
+  state.studentClass = cls;
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('quizCard').classList.remove('hidden');
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = QUESTIONS[state.current];
+  state.answered = false;
+  document.getElementById('progressText').textContent = "Question " + (state.current + 1) + " of " + QUESTIONS.length;
+  document.getElementById('scoreText').textContent = "Score: " + state.score;
+  document.getElementById('progressFill').style.width = (state.current / QUESTIONS.length * 100) + "%";
+  document.getElementById('sectionTag').textContent = q.section;
+  document.getElementById('qText').innerHTML = q.text;
+  document.getElementById('answerInput').value = "";
+  document.getElementById('answerInput').disabled = false;
+  document.getElementById('checkBtn').disabled = false;
+  document.getElementById('formatNote').textContent =
+    q.type === "expression" ? "You can type your answer as an expression, e.g. 2x + 3, x/2, (x-1)/4." : "";
+  document.getElementById('hintBox').classList.remove('show');
+  document.getElementById('hintBox').textContent = q.hint;
+  document.getElementById('feedback').classList.remove('show', 'correct', 'incorrect');
+  document.getElementById('nextBtn').classList.remove('show');
+  document.getElementById('answerInput').focus();
+}
+
+function toggleHint() {
+  document.getElementById('hintBox').classList.toggle('show');
+}
+
+function parseNum(str) {
+  const cleaned = str.replace(/,/g, '').trim();
+  if (cleaned === "" || isNaN(cleaned)) return null;
+  return parseFloat(cleaned);
+}
+
+// Safely evaluate a student-typed algebraic expression at given variable values.
+function evalExpr(str, varsObj) {
+  let expr = str.trim();
+  if (expr === "") return null;
+  expr = expr.replace(/\^/g, '**');
+  // allow only letters, digits, + - * / ( ) . and whitespace
+  if (!/^[0-9a-zA-Z+\-*/(). \s]+$/.test(expr)) return null;
+  try {
+    const argNames = Object.keys(varsObj);
+    const argValues = Object.values(varsObj);
+    const fn = new Function(...argNames, 'return (' + expr + ');');
+    const result = fn(...argValues);
+    if (typeof result !== 'number' || isNaN(result) || !isFinite(result)) return null;
+    return result;
+  } catch (e) {
+    return null;
+  }
+}
+
+function checkAnswer() {
+  if (state.answered) return;
+  const q = QUESTIONS[state.current];
+  const raw = document.getElementById('answerInput').value;
+  const feedback = document.getElementById('feedback');
+  const title = document.getElementById('feedbackTitle');
+  const explain = document.getElementById('feedbackExplain');
+
+  let correct = false;
+
+  if (q.type === "numeric") {
+    const val = parseNum(raw);
+    if (val === null) { alert("Please enter a number."); return; }
+    correct = Math.abs(val - q.correctValue) < 1e-9;
+  } else {
+    // expression type: compare student's expression to the correct one at test points
+    let allMatch = true;
+    let anyValid = false;
+    for (const point of q.testPoints) {
+      const studentVal = evalExpr(raw, point);
+      if (studentVal === null) { allMatch = false; break; }
+      anyValid = true;
+      const correctVal = q.correctFn(point);
+      if (Math.abs(studentVal - correctVal) > 1e-6) { allMatch = false; break; }
+    }
+    if (!anyValid) { alert("Please enter a valid expression, e.g. 2x + 3."); return; }
+    correct = allMatch;
+  }
+
+  state.answered = true;
+  document.getElementById('answerInput').disabled = true;
+  document.getElementById('checkBtn').disabled = true;
+
+  const displayCorrect = q.type === "numeric" ? q.correctValue : q.displayAnswer;
+
+  feedback.classList.add('show');
+  if (correct) {
+    feedback.classList.add('correct');
+    title.textContent = "Well done, that's correct.";
+    state.score++;
+  } else {
+    feedback.classList.add('incorrect');
+    title.textContent = "Not quite. A correct answer is " + displayCorrect + ".";
+  }
+  explain.textContent = q.explain;
+
+  if (!state.sectionScores[q.section]) state.sectionScores[q.section] = { correct: 0, total: 0 };
+  state.sectionScores[q.section].total++;
+  if (correct) state.sectionScores[q.section].correct++;
+
+  state.log.push({
+    q: state.current + 1,
+    section: q.section,
+    given: raw,
+    correctAns: displayCorrect,
+    isCorrect: correct
+  });
+
+  document.getElementById('scoreText').textContent = "Score: " + state.score;
+  document.getElementById('nextBtn').classList.add('show');
+  document.getElementById('nextBtn').textContent =
+    (state.current === QUESTIONS.length - 1) ? "See Final Score" : "Next Question";
+}
+
+function nextQuestion() {
+  state.current++;
+  if (state.current >= QUESTIONS.length) {
+    showScore();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showScore() {
+  document.getElementById('quizCard').classList.add('hidden');
+  document.getElementById('scoreScreen').classList.add('show');
+  document.getElementById('finalScore').textContent = state.score + " / " + QUESTIONS.length;
+
+  let msg = "";
+  const pct = state.score / QUESTIONS.length;
+  if (pct === 1) msg = "Perfect score. Excellent revision.";
+  else if (pct >= 0.8) msg = "Great job, your algebra is in good shape.";
+  else if (pct >= 0.5) msg = "A solid attempt. Look at the section breakdown to see what to revise.";
+  else msg = "This topic needs more practice. Look at the section breakdown below and go through those areas again.";
+  document.getElementById('scoreMsg').textContent = msg;
+
+  const breakdown = document.getElementById('sectionBreakdown');
+  breakdown.innerHTML = "";
+  Object.keys(state.sectionScores).forEach(sec => {
+    const s = state.sectionScores[sec];
+    const row = document.createElement('div');
+    row.innerHTML = "<span>" + sec + "</span><span>" + s.correct + " / " + s.total + "</span>";
+    breakdown.appendChild(row);
+  });
+
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = "";
+  state.log.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    const tag = item.isCorrect ? '<span class="tag-ok">Correct</span>' : '<span class="tag-no">Incorrect</span>';
+    div.innerHTML = "Q" + item.q + " (" + item.section + "): " + tag + " &mdash; your answer: " + item.given + ", correct: " + item.correctAns;
+    reviewList.appendChild(div);
+  });
+
+  submitResult();
+}
+
+function submitResult() {
+  const sectionSummary = Object.keys(state.sectionScores).map(sec => {
+    const s = state.sectionScores[sec];
+    return sec + ":" + s.correct + "/" + s.total;
+  }).join(' | ');
+
+  const payload = JSON.stringify({
+    quizId: QUIZ_ID,
+    name: state.studentName,
+    class: state.studentClass,
+    score: state.score,
+    total: QUESTIONS.length,
+    sectionSummary: sectionSummary,
+    answers: state.log.map(l => "Q" + l.q + ":" + (l.isCorrect ? "correct" : "incorrect")).join(' | '),
+    completedAt: new Date().toISOString()
+  });
+
+  let sent = false;
+  try {
+    if (navigator.sendBeacon) {
+      sent = navigator.sendBeacon(WEBHOOK_URL, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
+    }
+  } catch (e) { sent = false; }
+
+  if (!sent) {
+    try {
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: payload
+      }).then(() => {
+        document.getElementById('statusLine').textContent = "Result sent to your teacher.";
+      }).catch(() => {
+        document.getElementById('statusLine').textContent = "Could not reach your teacher's sheet. Please take a screenshot of your score.";
+      });
+      return;
+    } catch (e) {
+      document.getElementById('statusLine').textContent = "Could not reach your teacher's sheet. Please take a screenshot of your score.";
+      return;
+    }
+  }
+  document.getElementById('statusLine').textContent = "Result sent to your teacher.";
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    const checkBtn = document.getElementById('checkBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    if (!document.getElementById('quizCard').classList.contains('hidden')) {
+      if (!checkBtn.disabled) {
+        checkAnswer();
+      } else if (nextBtn.classList.contains('show')) {
+        nextQuestion();
+      }
+    } else if (!document.getElementById('gate').classList.contains('hidden')) {
+      startQuiz();
+    }
+  }
+});
+</script>
+</body>
+</html>
